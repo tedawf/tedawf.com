@@ -5,10 +5,16 @@ import { getPosts } from "@/lib/posts";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Notes and write-ups by Raouf Rezouali.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const hasPosts = (await getPosts()).some((post) => !post.draft);
+  return {
+    title: "Blog",
+    description: "Notes and write-ups by Raouf Rezouali.",
+    // An empty blog page stays out of search results (it is already left out
+    // of the menu and the sitemap).
+    ...(hasPosts ? {} : { robots: { index: false, follow: true } }),
+  };
+}
 
 export const revalidate = 600;
 

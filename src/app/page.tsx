@@ -86,6 +86,7 @@ export default function Home() {
   const projects = projectSchema.parse(projectsData).projects;
   const { groups, marquee } = skillsSchema.parse(skillsData);
   const socials = socialSchema.parse(socialsData).socials;
+  const linkedin = socials.find((social) => social.icon === "linkedin");
   const companyHref = career.find((org) => org.name === company)?.href;
   const lines = homeContent.headline.lines;
 
@@ -117,7 +118,7 @@ export default function Home() {
         <div className="relative mx-auto grid min-h-[100svh] max-w-5xl items-center gap-4 px-6 pb-20 pt-20 sm:px-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className="relative z-10 order-2 md:order-1">
             {/* Whose portfolio this is, first: the name in the headline's italic serif. */}
-            <p className="text-lg font-medium text-white/85 motion-safe:animate-fade-up sm:text-xl">
+            <p className="text-lg font-medium text-white motion-safe:animate-fade-up sm:text-xl">
               Hi, I&apos;m{" "}
               <span className="font-serif text-[1.75em] font-normal italic leading-none tracking-normal text-white">
                 {SITE_NAME}
@@ -146,7 +147,7 @@ export default function Home() {
               )}
             </h1>
 
-            <p className="mt-6 max-w-sm leading-relaxed text-white/90 motion-safe:animate-fade-up motion-safe:[animation-delay:600ms]">
+            <p className="mt-6 max-w-sm leading-relaxed text-white motion-safe:animate-fade-up motion-safe:[animation-delay:600ms]">
               {/* The job title gets a hand-drawn orange stroke under it. */}
               <span className="relative inline-block font-semibold text-white">
                 {position}
@@ -172,7 +173,7 @@ export default function Home() {
               <Magnetic strength={0.2}>
                 <Link
                   href="#work"
-                  className={`inline-flex items-center gap-1.5 rounded-full bg-highlight px-4 py-2 font-medium ${ON_ACCENT} transition-colors hover:bg-white hover:text-highlight`}
+                  className={`inline-flex items-center gap-1.5 rounded-full bg-highlight-strong px-4 py-2 font-medium ${ON_ACCENT} transition-colors hover:bg-white hover:text-highlight-strong`}
                 >
                   See my work
                   <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -186,7 +187,7 @@ export default function Home() {
                     <a
                       href={social.href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 font-medium text-white/85 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 font-medium text-white underline-offset-4 hover:underline"
                     >
                       <SocialIcon aria-hidden="true" className="size-4" />
                       {social.name}
@@ -197,11 +198,11 @@ export default function Home() {
               <a
                 href="/resume.pdf"
                 data-cursor="PDF"
-                className="px-3 py-2 font-medium text-white/85 transition-colors hover:text-white"
+                className="px-3 py-2 font-medium text-white underline-offset-4 hover:underline"
               >
                 Resume ↓
               </a>
-              <span className="inline-flex items-center gap-1.5 px-3 py-2 font-medium text-white/70">
+              <span className="inline-flex items-center gap-1.5 px-3 py-2 font-medium text-white">
                 <MapPin aria-hidden="true" className="size-4" />
                 Algeria
               </span>
@@ -253,9 +254,8 @@ export default function Home() {
               </dl>
             </Reveal>
           </div>
-          <Reveal className="flex flex-col items-center gap-4 md:pt-2">
+          <Reveal className="flex justify-center md:pt-2">
             <SwipeCards />
-            <p className="text-sm text-muted-foreground">Swipe the photos →</p>
           </Reveal>
         </div>
       </Section>
@@ -300,7 +300,7 @@ export default function Home() {
       >
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="relative px-7 py-16 sm:px-14 sm:py-20">
-          <p className="eyebrow text-white/80">Have a role or a project in mind?</p>
+          <p className="eyebrow text-white">Have a role or a project in mind?</p>
           <h2 className="display mt-6 text-[clamp(3.25rem,9vw,7rem)]">
             <RevealText as="span" text="Let's work" className="block" />
             <span className="relative inline-block font-serif font-normal italic tracking-normal">
@@ -315,7 +315,7 @@ export default function Home() {
             <Magnetic strength={0.2} className="max-w-full">
               <a
                 href={`mailto:${EMAIL}`}
-                className={`inline-flex max-w-full items-center gap-2 rounded-[1.75rem] bg-highlight px-5 py-3.5 text-base font-semibold ${ON_ACCENT} transition-colors hover:bg-white hover:text-highlight sm:gap-3 sm:rounded-full sm:px-7 sm:py-4 sm:text-lg`}
+                className={`inline-flex max-w-full items-center gap-2 rounded-[1.75rem] bg-highlight-strong px-5 py-3.5 text-base font-semibold ${ON_ACCENT} transition-colors hover:bg-white hover:text-highlight-strong sm:gap-3 sm:rounded-full sm:px-7 sm:py-4 sm:text-lg`}
               >
                 <span className="min-w-0">
                   {EMAIL_USER}@<wbr />
@@ -324,6 +324,23 @@ export default function Home() {
                 <ArrowUpRight aria-hidden="true" className="size-5 shrink-0" />
               </a>
             </Magnetic>
+            {/* The other two things a recruiter wants after reading the page. */}
+            <div className="flex flex-wrap gap-x-6 gap-y-3 font-medium">
+              <a href="/resume.pdf" data-cursor="PDF" className="underline-offset-4 hover:underline">
+                Resume ↓
+              </a>
+              {linkedin && (
+                <a
+                  href={linkedin.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
+                >
+                  {linkedin.name}
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </section>

@@ -48,7 +48,7 @@ export default async function CardPage({ searchParams }: Props) {
           label="WhatsApp"
           description="Send me a message"
           icon={<WhatsAppIcon />}
-          colorClass="border-[#25D366] bg-[#25D366] text-white hover:bg-[#1ebe58]"
+          colorClass="border-[#25D366] bg-[#25D366] text-foreground hover:bg-[#1ebe58]"
           external
         />
 
@@ -113,7 +113,7 @@ function CardLink({
       <span className="shrink-0">{icon}</span>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-semibold leading-tight">{label}</div>
-        <div className="truncate text-xs opacity-75">{description}</div>
+        <div className="truncate text-xs opacity-90">{description}</div>
       </div>
     </Link>
   );

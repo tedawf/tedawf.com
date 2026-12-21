@@ -7,6 +7,8 @@ export const SITE_NAME = "Raouf Rezouali";
 
 const { position, company } = homeContent.introduction.currentRole;
 
+// Home page title: the name plus the role, which is what people search for.
+export const SITE_TITLE = `${SITE_NAME} | ${position}`;
 export const SITE_TAGLINE = `${position} at ${company}`;
 export const SITE_DESCRIPTION = `${SITE_TAGLINE}. Linux, networking, and server administration.`;
 

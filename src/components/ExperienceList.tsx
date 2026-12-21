@@ -27,7 +27,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
                 href={org.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1 transition-colors hover:text-brand"
+                className="group inline-flex items-center gap-1 transition-colors hover:text-brand-strong"
               >
                 {org.name}
                 <ArrowUpRight
@@ -72,7 +72,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
                     {position.start} – {position.end ?? "Present"}
                     {duration && <span> · {duration}</span>}
                     {isCurrent && (
-                      <span className="ml-2 inline-flex items-center gap-1.5 font-medium text-brand">
+                      <span className="ml-2 inline-flex items-center gap-1.5 font-medium text-brand-strong">
                         <span className="size-1.5 rounded-full bg-brand motion-safe:animate-pulse" />
                         Current
                       </span>

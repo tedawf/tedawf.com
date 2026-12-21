@@ -61,12 +61,11 @@ export default function CustomCursor() {
       return el.closest(LINKS) ? "link" : "default";
     };
 
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+    const place = (e: PointerEvent) => {
       target.x = e.clientX;
       target.y = e.clientY;
       if (!seen) {
-        // First move: start the ring on the pointer instead of sliding in.
+        // First sighting: start the ring on the pointer instead of sliding in.
         seen = true;
         trail.x = target.x;
         trail.y = target.y;
@@ -74,8 +73,16 @@ export default function CustomCursor() {
       }
       if (dot.current) dot.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
     };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") place(e);
+    };
+    // Browsers also send this without any movement (a page that loads or
+    // scrolls under a still mouse), so it has to place the cursor too:
+    // otherwise the dot shows up in the top left corner of the window.
     const onOver = (e: PointerEvent) => {
-      if (e.pointerType === "mouse" && e.target instanceof Element) setMode(modeFor(e.target));
+      if (e.pointerType !== "mouse") return;
+      place(e);
+      if (e.target instanceof Element) setMode(modeFor(e.target));
     };
     // Hide while the pointer is outside the window.
     const onOut = (e: PointerEvent) => {
