@@ -1,21 +1,9 @@
 import dynamicIconImports from "lucide-react/dynamicIconImports";
 import { z } from "zod";
 
-export const ContactFormSchema = z.object({
-  name: z
-    .string()
-    .min(1, { message: "Name is required." })
-    .min(2, { message: "Must be at least 2 characters." }),
-  email: z
-    .string()
-    .min(1, { message: "Email is required." })
-    .email("Invalid email."),
-  message: z.string().min(1, { message: "Message is required." }),
-});
-
 const iconLink = z.object({
   name: z.string(),
-  href: z.string().url(),
+  href: z.url(),
   icon: z.custom<keyof typeof dynamicIconImports>(),
 });
 export type IconLink = z.infer<typeof iconLink>;
@@ -23,8 +11,10 @@ export type IconLink = z.infer<typeof iconLink>;
 const project = z.object({
   name: z.string(),
   description: z.string(),
-  href: z.string().url().optional(),
+  href: z.url().optional(),
   image: z.string().optional(),
+  // A short silent looping preview; `image` doubles as its poster frame.
+  video: z.object({ mp4: z.string(), webm: z.string().optional() }).optional(),
   tags: z.array(z.string()),
   links: z.array(iconLink),
 });
@@ -51,3 +41,8 @@ export type Experience = z.infer<typeof experience>;
 export const careerSchema = z.object({ career: z.array(experience) });
 export const educationSchema = z.object({ education: z.array(experience) });
 export const socialSchema = z.object({ socials: z.array(iconLink) });
+
+export const skillsSchema = z.object({
+  groups: z.array(z.object({ name: z.string(), items: z.array(z.string()) })),
+  marquee: z.array(z.array(z.string())),
+});

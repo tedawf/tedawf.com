@@ -1,16 +1,27 @@
 {
+  "headline": {
+    "lines": [
+      "I keep",
+      "systems",
+      "running."
+    ]
+  },
   "introduction": {
-    "greeting": "hi ted here. 👋",
-    "description": "Backend by profession, full-stack by passion. I build and self-host the lot.",
-    "chatPrompt": "For Q&A, start a chat with Ted Support",
+    "greeting": "hi, I'm Raouf. ",
+    "description": "I build, maintain, and troubleshoot the systems and networks that keep client applications and services running, backed by strong networking fundamentals, server administration, and hands-on experience in Linux environments.",
     "escalation": {
-      "text": "For any escalations, please find my",
-      "linkText": "Ted Lead",
-      "suffix": "instead."
-    }
+      "text": "Or reach me directly at",
+      "linkText": "contact@raoufrezouali.com",
+      "suffix": ""
+    },
+    "currentRole": {
+      "position": "Junior Systems & Network Administrator",
+      "company": "Hope Technology"
+    },
+    "lead": "with strong networking fundamentals, server administration and hands-on Linux experience."
   },
   "escalationLink": {
-    "href": "https://www.instagram.com/gomugomu.cat",
-    "title": "meow"
+    "href": "mailto:contact@raoufrezouali.com",
+    "title": "Send me an email"
   }
 }

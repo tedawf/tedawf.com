@@ -46,6 +46,14 @@ const config: Config = {
           foreground: "hsl(var(--destructive-foreground))",
         },
         border: "hsl(var(--border))",
+        brand: {
+          DEFAULT: "hsl(var(--brand))",
+          strong: "hsl(var(--brand-strong))",
+        },
+        highlight: {
+          DEFAULT: "hsl(var(--highlight))",
+          strong: "hsl(var(--highlight-strong))",
+        },
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         chart: {
@@ -59,6 +67,7 @@ const config: Config = {
       fontFamily: {
         sans: "var(--font-sans)",
         serif: "var(--font-serif)",
+
       },
       keyframes: {
         "accordion-down": {
@@ -77,10 +86,35 @@ const config: Config = {
             height: "0",
           },
         },
+        rise: {
+          from: { transform: "translateY(105%)" },
+          to: { transform: "translateY(0)" },
+        },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        draw: {
+          from: { strokeDashoffset: "1" },
+          to: { strokeDashoffset: "0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        rise: "rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        "fade-up": "fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        marquee: "marquee var(--marquee-duration, 40s) linear infinite",
+        draw: "draw 1.1s cubic-bezier(0.6, 0, 0.3, 1) both",
+        "spin-slow": "spin 14s linear infinite",
       },
     },
   },

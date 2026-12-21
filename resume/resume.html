@@ -1,0 +1,386 @@
+<!doctype html>
+<!--
+  Source of public/resume.pdf.
+  Edit this file, then run `npm run resume` to regenerate the PDF.
+  One column, real text and plain section names on purpose: applicant
+  tracking systems read it top to bottom. Keep it to one page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Raouf Rezouali - Junior Systems &amp; Network Administrator</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9.5pt;
+        line-height: 1.33;
+        color: #000;
+        background: #fff;
+        padding: 9mm 15mm 7mm;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      header {
+        border-bottom: 1.6pt solid #000;
+        padding-bottom: 6pt;
+      }
+
+      h1 {
+        font-size: 25pt;
+        line-height: 1.1;
+        letter-spacing: -0.3pt;
+      }
+
+      .role {
+        font-size: 12.5pt;
+        font-weight: 700;
+        margin-top: 2pt;
+      }
+
+      .contact {
+        margin-top: 4pt;
+        font-size: 9.5pt;
+      }
+
+      section {
+        margin-top: 7pt;
+      }
+
+      h2 {
+        font-size: 10.5pt;
+        letter-spacing: 0.7pt;
+        text-transform: uppercase;
+        border-bottom: 0.6pt solid #000;
+        padding-bottom: 1.5pt;
+        margin-bottom: 3pt;
+      }
+
+      .entry {
+        margin-bottom: 4pt;
+        break-inside: avoid;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12pt;
+      }
+
+      h3 {
+        font-size: 10.5pt;
+      }
+
+      .org {
+        font-weight: 400;
+      }
+
+      .date {
+        white-space: nowrap;
+        font-size: 9.5pt;
+      }
+
+      ul {
+        margin: 1.5pt 0 0 12pt;
+      }
+
+      li {
+        margin-bottom: 0.8pt;
+        padding-left: 2pt;
+      }
+
+      .skills {
+        display: grid;
+        grid-template-columns: 31mm 1fr;
+        gap: 1.8pt 8pt;
+      }
+
+      .skills dt {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Raouf Rezouali</h1>
+      <p class="role">Junior Systems &amp; Network Administrator</p>
+      <p class="contact">
+        Bouira, Algeria &nbsp;|&nbsp; +213 556 953 564 &nbsp;|&nbsp;
+        <a href="mailto:raoufrezouali7@gmail.com">raoufrezouali7@gmail.com</a>
+        <br />
+        <a href="https://raoufrezouali.com">raoufrezouali.com</a> &nbsp;|&nbsp;
+        <a href="https://linkedin.com/in/raoufrezouali"
+          >linkedin.com/in/raoufrezouali</a
+        >
+        &nbsp;|&nbsp;
+        <a href="https://github.com/RezoualiRaouf">github.com/RezoualiRaouf</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>
+        Junior systems and network administrator, part-time at Hope Technology
+        while completing an M.Sc. Manage Windows Server, Active
+        Directory and virtual machines. Set up pfSense and OpenVPN on two
+        production servers. Provided help desk support to 17 employees. Asked
+        back after internships at the University of Bouira and Hope Technology.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <dl class="skills">
+        <dt>Networking:</dt>
+        <dd>
+          TCP/IP, DNS (BIND9), DHCP, firewall (pfSense), VPN (OpenVPN), network
+          cabling, fiber mapping
+        </dd>
+        <dt>Systems:</dt>
+        <dd>
+          Windows Server, Active Directory, Group Policy, Linux (Ubuntu, Arch),
+          VMs, Proxmox (training)
+        </dd>
+        <dt>Servers &amp; tools:</dt>
+        <dd>
+          Webmin, PostgreSQL, phpMyAdmin, WordPress, Odoo,
+          FileZilla (FTP), Docker (familiar)
+        </dd>
+        <dt>Support:</dt>
+        <dd>
+          Help desk, IT support, user account management, backups, server and
+          hardware troubleshooting
+        </dd>
+        <dt>Programming:</dt>
+        <dd>
+          C (POSIX threads, network programming), PHP, JavaScript, HTML/CSS,
+          REST APIs, Git
+        </dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Junior Systems &amp; Network Administrator (Part-time)
+            <span class="org">| Hope Technology</span>
+          </h3>
+          <span class="date">Oct 2026 – Present</span>
+        </div>
+        <ul>
+          <li>
+            Create accounts for new employees, remove accounts of leavers, and
+            reset passwords in Active Directory.
+          </li>
+          <li>
+            Manage Active Directory groups, Group Policy (GPO) and shared folders
+            on Windows Server.
+          </li>
+          <li>
+            Maintain other virtual machines (VMs) and the software installed on
+            them.
+          </li>
+          <li>
+            Automated backups of company and client data with a task scheduler on
+            a Windows Server VM.
+          </li>
+          <li>
+            Set up a pfSense firewall and OpenVPN server in production at a
+            client's factory, for up to 15 employees.
+          </li>
+          <li>
+            Connected the client's headquarters and factory for HR with OpenVPN,
+            after slow internet ruled out a first tunnel.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Infrastructure &amp; Networks Intern
+            <span class="org">| Hope Technology</span>
+          </h3>
+          <span class="date">Jun 2026 – Sep 2026</span>
+        </div>
+        <ul>
+          <li>
+            Switched firewall and DHCP from a small hardware firewall to a
+            pfSense server; moved and labeled RJ45 cables.
+          </li>
+          <li>
+            Set up OpenVPN remote access so employees can reach locally hosted
+            software from outside the company network.
+          </li>
+          <li>
+            Provided day-to-day help desk support to 17 employees, and IT
+            support at a major event.
+          </li>
+          <li>
+            Brought the company website online: hosted it on an Ubuntu VM with
+            Webmin and set up its DNS in BIND9.
+          </li>
+          <li>Mapped fiber wiring and reviewed a network audit on site.</li>
+          <li>Built an Odoo development environment for other interns.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Networks &amp; Virtualization Intern
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Jan 2026 – May 2026</span>
+        </div>
+        <ul>
+          <li>
+            Migrated faculty staff computers from Windows to Ubuntu, as part of
+            the university's switch to Linux.
+          </li>
+          <li>
+            Worked with senior engineers on servers and databases, using Webmin,
+            phpMyAdmin and PostgreSQL.
+          </li>
+          <li>
+            Attended on-site Proxmox virtualization training with the
+            university's IT staff.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Software Intern
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Jan 2025 – May 2025</span>
+        </div>
+        <ul>
+          <li>
+            Maintained server infrastructure (network cabling, hardware
+            configuration) and helped with troubleshooting.
+          </li>
+          <li>
+            Developed and deployed two WordPress applications for faculty
+            libraries, with a custom PHP plugin for staff login.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Multithreaded HTTP/1.1 Server in C
+            <span class="org"
+              >|
+              <a href="https://github.com/RezoualiRaouf/http-server-in-c"
+                >github.com/RezoualiRaouf/http-server-in-c</a
+              ></span
+            >
+          </h3>
+          <span class="date">Nov 2025</span>
+        </div>
+        <ul>
+          <li>
+            Handles concurrent connections using POSIX threads, with keep-alive
+            and a 5-second request timeout.
+          </li>
+          <li>
+            Writes access logs in Apache Common Log Format and blocks path
+            traversal attempts; tested in Postman.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Al-Moanes, Quran Recitation Web App
+            <span class="org"
+              >|
+              <a href="https://al-moanes.netlify.app"
+                >al-moanes.netlify.app</a
+              ></span
+            >
+          </h3>
+          <span class="date">Jan 2026</span>
+        </div>
+        <ul>
+          <li>
+            Responsive Arabic and English web app that loads verses and audio
+            from external REST APIs.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            M.Sc. in Information Systems and Software Engineering
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Sep 2025 – May 2027</span>
+        </div>
+        <ul>
+          <li>
+            Expected graduation: May 2027. Coursework: Operating Systems,
+            Distributed Architectures, Advanced Algorithms.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            B.Sc. in Computer Science
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Sep 2021 – Jun 2025</span>
+        </div>
+        <ul>
+          <li>
+            Final project: University Management System (web dashboard,
+            NoSQL), graded 18.75/20 (top 10% of class).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>Arabic (native), English (fluent), French (B1)</p>
+    </section>
+  </body>
+</html>

@@ -1,31 +1,28 @@
 "use client";
 
-import { ChatProvider } from "@/contexts/ChatContext";
 import { ThemeProvider, useTheme } from "next-themes";
 import React, { useEffect } from "react";
 import { Toaster } from "sonner";
-import Chat from "./Chat";
+import CustomCursor from "./CustomCursor";
+import SoundProvider from "./SoundProvider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider
-      enableSystem
-      attribute="class"
-      defaultTheme="system"
-      disableTransitionOnChange
-    >
-      <ThemeColorUpdater />
-      <ChatProvider>
+    <ThemeProvider attribute="class" forcedTheme="light" disableTransitionOnChange>
+      <SoundProvider>
+        <ThemeColorUpdater />
         {children}
-        <Chat />
-      </ChatProvider>
-      <ToastProvider />
+        <ToastProvider />
+        <CustomCursor />
+      </SoundProvider>
     </ThemeProvider>
   );
 }
 
 function ToastProvider() {
-  const { resolvedTheme } = useTheme();
+  // forcedTheme wins: the site is always light, whatever the OS prefers.
+  const { forcedTheme, resolvedTheme: systemTheme } = useTheme();
+  const resolvedTheme = forcedTheme ?? systemTheme;
 
   return (
     <Toaster
@@ -40,32 +37,23 @@ function ThemeColorUpdater() {
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-    // Use a timeout 0ms to ensure the browser has applied the new theme's styles
     const timerId = setTimeout(() => {
-      // Get the computed background color from the body
       const bodyStyles = window.getComputedStyle(document.body);
       const backgroundColor = bodyStyles.backgroundColor;
-
-      // Find the meta tag
       let metaThemeColor = document.querySelector<HTMLMetaElement>(
         "meta[name='theme-color']",
       );
-
       if (metaThemeColor) {
-        // If it exists, update it
         metaThemeColor.content = backgroundColor;
       } else {
-        // Create and append it to the head
         metaThemeColor = document.createElement("meta");
         metaThemeColor.name = "theme-color";
         metaThemeColor.content = backgroundColor;
         document.head.appendChild(metaThemeColor);
       }
     }, 0);
-
-    // Cleanup to clear the timeout if the component unmounts or theme changes quickly
     return () => clearTimeout(timerId);
-  }, [resolvedTheme]); // Re-run this effect whenever the theme changes
+  }, [resolvedTheme]);
 
   return null;
 }

@@ -1,41 +1,39 @@
-_Last Updated: Dec 2025_
+_Last Updated: November 2026_
 
 ## TL;DR
 
-This site doesn’t track you. If you use the chatbot, messages are stored in my database so I can see what people are asking and improve the site.
+This site uses Google Analytics to count visits. If you email me, your message is only used to reply to you. Nothing is sold.
 
 ## Hey 👋
 
-Thanks for stopping by. This is my personal portfolio and blog where I share my work, projects, and thoughts. I care about privacy, so here’s a simple, no-nonsense explanation of how things work.
+Thanks for stopping by. This is my personal portfolio where I share my work, projects, and thoughts. Here's a simple, no-nonsense explanation of how things work.
 
 ## What I collect (and why)
 
-This site is mostly static. There are no accounts, no ads, and no tracking cookies watching what you do.
+There are no accounts and no ads.
 
-There are only a couple of cases where information might be stored:
+### Analytics
 
-### Chatbot messages
+This site uses Google Analytics 4 to see how many people visit and which pages they read. Google Analytics sets cookies and collects data such as the pages you view, your approximate location, and your device and browser type. Google processes this data under its [privacy policy](https://policies.google.com/privacy). You can opt out with a content blocker or the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
 
-If you use the chatbot, the messages are stored in my own database. I use them purely to understand what people are asking about, spot gaps in the site, and improve the chatbot and content over time.
+### Business card QR code
 
-I’m the only one looking at this data. It’s not shared or sold. Please don’t put anything sensitive or offensive into the chat.
+If you scan the QR code on my business card, the redirect logs the time, your IP address, and your browser's user agent. I only use this to count scans.
 
 ### Contacting me
 
-If you email me or use the contact form, I’ll only use your email to reply and continue the conversation.
+If you email me, I'll only use your email to reply and continue the conversation. Nothing is shared or sold.
 
 ## How I use the info
 
-Any information that’s collected is used to:
+Any information collected is used to:
 
 - Keep the site running properly
-- Improve the site and content
+- Improve the content and projects
 - Respond to messages and feedback
 
-That’s it.
-
-I don’t sell, trade, or rent personal data. If you accidentally share something you’d rather not have stored, just let me know and I’ll remove it.
+That's it. If you accidentally share something you'd rather not have stored, just let me know and I'll remove it.
 
 ## Questions?
 
-If you have questions, concerns, or just want to say hi, email me at [hello@tedawf.com](mailto:hello@tedawf.com) or use the [contact form](/contact). Happy to chat.
+Email me at [contact@raoufrezouali.com](mailto:contact@raoufrezouali.com).

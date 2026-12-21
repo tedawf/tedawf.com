@@ -1,0 +1,24 @@
+{
+  "groups": [
+    {
+      "name": "Systems",
+      "items": ["Windows Server", "Active Directory", "Group Policy", "Linux (Arch, Ubuntu)", "Virtual machines", "Proxmox (training)", "Backups", "Help desk", "Docker (familiar)"]
+    },
+    {
+      "name": "Networks and security",
+      "items": ["TCP/IP", "pfSense", "OpenVPN", "DNS with BIND9", "DHCP", "Cabling and hardware", "Kaspersky (studying)"]
+    },
+    {
+      "name": "Servers and data",
+      "items": ["Webmin", "phpMyAdmin", "PostgreSQL", "Odoo"]
+    },
+    {
+      "name": "Development",
+      "items": ["C and POSIX threads", "HTML, SCSS, Tailwind", "WordPress and PHP", "Git, Postman, REST APIs"]
+    }
+  ],
+  "marquee": [
+    ["Linux", "Windows Server", "Active Directory", "Group Policy", "pfSense", "OpenVPN", "BIND9", "DHCP", "PostgreSQL"],
+    ["Webmin", "Docker", "C", "TCP/IP", "WordPress", "Git"]
+  ]
+}
