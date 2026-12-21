@@ -2,7 +2,7 @@
   "groups": [
     {
       "name": "Systems",
-      "items": ["Linux (Arch, Ubuntu)", "Active Directory", "Group Policy", "Proxmox (training)", "Help desk", "Docker (familiar)"]
+      "items": ["Windows Server", "Linux (Arch, Ubuntu)", "Active Directory", "Group Policy", "Virtual machines", "Proxmox (training)", "Backups", "Help desk", "Docker (familiar)"]
     },
     {
       "name": "Networks and security",
@@ -18,7 +18,7 @@
     }
   ],
   "marquee": [
-    ["Linux", "Active Directory", "Group Policy", "pfSense", "OpenVPN", "BIND9", "DHCP", "PostgreSQL"],
+    ["Linux", "Windows Server", "Active Directory", "Group Policy", "pfSense", "OpenVPN", "BIND9", "DHCP", "PostgreSQL"],
     ["Webmin", "Docker", "C", "TCP/IP", "WordPress", "Git"]
   ]
 }
