@@ -1,177 +1,140 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { animate, motion, useMotionValue, useTransform } from "framer-motion";
-import { RefreshCw } from "lucide-react";
-import { Dispatch, SetStateAction, useState } from "react";
+import { useRef, useState } from "react";
 import ImageWithSkeleton from "./ImageWithSkeleton";
 
-interface SwipeCardsProps {
-  className?: string;
-}
+type Photo = { url: string; alt: string };
 
-const SwipeCards = ({ className }: SwipeCardsProps) => {
-  const [cards, setCards] = useState<Card[]>(cardData);
+// The last one is on top of the pile.
+const PHOTOS: Photo[] = [
+  { url: "/img/egypt-pyramid.jpg", alt: "Raouf in front of a pyramid at Giza, Egypt" },
+  { url: "/img/egypt-masjid.jpg", alt: "Raouf in front of a mosque in Egypt" },
+  { url: "/img/dentex-2026.jpg", alt: "Raouf at the DENTEX 2026 exhibition" },
+];
 
-  const resetCards = () => {
-    setCards(cardData);
+const THROW_AT = 80; // px dragged before letting go throws the card
+const FLICK = 0.5; // px per ms: a quick flick throws it sooner
+const TILTS = [-6, 6]; // how the cards underneath lean, by photo
+
+/**
+ * A small pile of photos. Drag the top one sideways, or press the button, and
+ * it goes to the bottom of the pile, so the photos keep coming round.
+ */
+export default function SwipeCards({ className }: { className?: string }) {
+  const [pile, setPile] = useState(PHOTOS);
+  const top = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; x: number; at: number; dx: number } | null>(null);
+  const busy = useRef(false);
+
+  const move = (dx: number) => {
+    const el = top.current;
+    if (!el) return;
+    el.style.transition = "none";
+    el.style.transform = `translateX(${dx}px) rotate(${dx * 0.12}deg)`;
+    el.style.opacity = String(1 - Math.min(Math.abs(dx) / 240, 0.7));
+  };
+
+  const settle = () => {
+    const el = top.current;
+    if (!el) return;
+    el.style.transition = "";
+    el.style.transform = restingTransform(0, 0);
+    el.style.opacity = "";
+  };
+
+  /** Throw the top card left (-1) or right (1), then slip it under the pile. */
+  const next = async (direction: -1 | 1) => {
+    const el = top.current;
+    if (!el || busy.current) return;
+    busy.current = true;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Starts from wherever the drag left the card.
+      const flight = el.animate(
+        { transform: `translateX(${direction * 220}px) rotate(${direction * 22}deg)`, opacity: 0 },
+        { duration: 260, easing: "ease-out" },
+      );
+      await flight.finished.catch(() => {});
+    }
+    el.style.transition = "";
+    el.style.opacity = "";
+    setPile((pile) => [pile[pile.length - 1], ...pile.slice(0, -1)]);
+    busy.current = false;
+  };
+
+  const release = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    const speed = Math.abs(d.dx) / Math.max(1, e.timeStamp - d.at);
+    const thrown = Math.abs(d.dx) > THROW_AT || (speed > FLICK && Math.abs(d.dx) > 20);
+    if (thrown && e.type === "pointerup") next(d.dx < 0 ? -1 : 1);
+    else settle();
   };
 
   return (
-    <div
-      className={cn(
-        "relative grid h-[233px] w-[175px] place-items-center",
-        className,
-      )}
-    >
-      {cards.length === 0 && (
-        <div style={{ gridRow: 1, gridColumn: 1 }} className="z-20">
-          <Button onClick={resetCards} variant={"outline"}>
-            <RefreshCw className="size-4" />
-            Again
-          </Button>
-        </div>
-      )}
-      {cards.map((card, index) => {
-        const depth = cards.length - 1 - index;
-        return (
-          <Card
-            key={card.id}
-            cards={cards}
-            setCards={setCards}
-            depth={depth}
-            {...card}
-          />
-        );
-      })}
+    <div className={cn("flex flex-col items-center gap-5", className)}>
+      <div className="relative h-[233px] w-[175px]">
+        {pile.map((photo, i) => {
+          const depth = pile.length - 1 - i;
+          const front = depth === 0;
+          return (
+            <div
+              key={photo.url}
+              ref={front ? top : undefined}
+              data-cursor={front ? "Drag" : undefined}
+              aria-hidden={front ? undefined : true}
+              className={cn(
+                "absolute inset-0 origin-bottom overflow-hidden rounded-lg bg-white transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none",
+                // Sideways drags are ours; up and down still scrolls the page.
+                front && "cursor-grab touch-pan-y shadow-xl shadow-black/25 active:cursor-grabbing",
+              )}
+              style={{ transform: restingTransform(depth, PHOTOS.indexOf(photo)) }}
+              onPointerDown={
+                front
+                  ? (e) => {
+                      if (busy.current || e.button !== 0) return;
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                      drag.current = { id: e.pointerId, x: e.clientX, at: e.timeStamp, dx: 0 };
+                    }
+                  : undefined
+              }
+              onPointerMove={(e) => {
+                const d = drag.current;
+                if (!d || d.id !== e.pointerId) return;
+                d.dx = e.clientX - d.x;
+                move(d.dx);
+              }}
+              onPointerUp={release}
+              onPointerCancel={release}
+            >
+              <ImageWithSkeleton
+                src={photo.url}
+                alt={front ? photo.alt : ""}
+                width={175}
+                height={233}
+                sizes="175px"
+                draggable={false}
+                containerClassName="pointer-events-none size-full"
+                className="size-full select-none object-cover"
+              />
+            </div>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        onClick={() => next(1)}
+        className="ulink text-sm font-medium text-muted-foreground"
+      >
+        Next photo →
+      </button>
     </div>
   );
-};
+}
 
-const Card = ({
-  id,
-  url,
-  alt,
-  setCards,
-  cards,
-  depth,
-}: {
-  id: number;
-  url: string;
-  alt: string;
-  setCards: Dispatch<SetStateAction<Card[]>>;
-  cards: Card[];
-  depth: number;
-}) => {
-  const x = useMotionValue(0);
-
-  const rotateRaw = useTransform(x, [-150, 150], [-18, 18]);
-  const opacity = useTransform(x, [-100, 0, 100], [0, 1, 0]);
-
-  const isFront = id === cards[cards.length - 1]?.id;
-
-  const rotate = useTransform(() => {
-    const offset = isFront ? 0 : id % 2 ? 6 : -6;
-    return `${rotateRaw.get() + offset}deg`;
-  });
-
-  const handleDragEnd = (event: any, info: { offset: { x: number } }) => {
-    if (Math.abs(info.offset.x) > 100) {
-      // If swiped far enough, remove the card
-      setCards((pv) => pv.filter((v) => v.id !== id));
-    } else {
-      // Otherwise, animate the card back to the center
-      animate(x, 0, {
-        type: "spring",
-        stiffness: 400,
-        damping: 40,
-      });
-    }
-  };
-
-  return (
-    <motion.div
-      data-cursor="Drag"
-      className="absolute h-[233px] w-[175px] origin-bottom overflow-hidden rounded-lg bg-white hover:cursor-grab active:cursor-grabbing"
-      style={{
-        gridRow: 1,
-        gridColumn: 1,
-        x,
-        opacity,
-        rotate,
-        boxShadow: isFront
-          ? "0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3)"
-          : undefined,
-      }}
-      animate={{
-        // Ensure the top card is always the largest paint candidate.
-        scale: isFront ? 1 : Math.max(0.85, 0.94 - depth * 0.04),
-      }}
-      drag={isFront ? "x" : false}
-      dragConstraints={{
-        left: -150,
-        right: 150,
-        top: 0,
-        bottom: 0,
-      }}
-      onDragEnd={handleDragEnd}
-    >
-      {isFront ? (
-        <ImageWithSkeleton
-          src={url}
-          alt={alt}
-          width={175}
-          height={233}
-          sizes="175px"
-          quality={75}
-          draggable={false}
-          containerClassName="h-full w-full pointer-events-none"
-          className="h-full w-full select-none object-cover"
-          fetchPriority="high"
-          priority
-        />
-      ) : (
-        <ImageWithSkeleton
-          src={url}
-          alt=""
-          width={175}
-          height={233}
-          sizes="175px"
-          quality={70}
-          draggable={false}
-          containerClassName="h-full w-full pointer-events-none"
-          className="h-full w-full select-none object-cover"
-          fetchPriority="low"
-          loading="lazy"
-        />
-      )}
-    </motion.div>
-  );
-};
-
-export default SwipeCards;
-
-type Card = {
-  id: number;
-  url: string;
-  alt: string;
-};
-
-const cardData: Card[] = [
-  {
-    id: 1,
-    url: "/img/egypt-pyramid.jpg",
-    alt: "Raouf in front of a pyramid at Giza, Egypt",
-  },
-  {
-    id: 2,
-    url: "/img/egypt-masjid.jpg",
-    alt: "Raouf in front of a mosque in Egypt",
-  },
-  {
-    id: 3,
-    url: "/img/dentex-2026.jpg",
-    alt: "Raouf at the DENTEX 2026 exhibition",
-  }
-];
+/** How a card lies in the pile: straight on top, leaning and smaller below. */
+function restingTransform(depth: number, photo: number) {
+  if (depth === 0) return "translateX(0px) rotate(0deg) scale(1)";
+  return `translateX(0px) rotate(${TILTS[photo % TILTS.length]}deg) scale(${0.94 - depth * 0.04})`;
+}
