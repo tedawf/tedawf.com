@@ -2,11 +2,11 @@
   "groups": [
     {
       "name": "Systems",
-      "items": ["Linux (Arch, Ubuntu)", "Active Directory", "Proxmox (training)", "Bash", "Help desk", "Docker (familiar)"]
+      "items": ["Linux (Arch, Ubuntu)", "Active Directory", "Group Policy", "Proxmox (training)", "Help desk", "Docker (familiar)"]
     },
     {
       "name": "Networks and security",
-      "items": ["TCP/IP", "pfSense", "OpenVPN", "DNS with BIND9", "DHCP", "Cabling and hardware", "Sophos", "Kaspersky (studying)"]
+      "items": ["TCP/IP", "pfSense", "OpenVPN", "DNS with BIND9", "DHCP", "Cabling and hardware", "Kaspersky (studying)"]
     },
     {
       "name": "Servers and data",
@@ -18,7 +18,7 @@
     }
   ],
   "marquee": [
-    ["Linux", "Active Directory", "pfSense", "OpenVPN", "BIND9", "Bash", "PostgreSQL", "Sophos"],
+    ["Linux", "Active Directory", "Group Policy", "pfSense", "OpenVPN", "BIND9", "DHCP", "PostgreSQL"],
     ["Webmin", "Docker", "C", "TCP/IP", "WordPress", "Git"]
   ]
 }
