@@ -2,15 +2,15 @@
   "groups": [
     {
       "name": "Systems",
-      "items": ["Linux (Arch, Ubuntu)", "Active Directory", "Bash scripting", "Docker (familiar)"]
+      "items": ["Linux (Arch, Ubuntu)", "Active Directory", "Bash scripting", "Help desk", "Docker (familiar)"]
     },
     {
       "name": "Networks and security",
-      "items": ["TCP/IP", "OpenVPN", "Cabling and hardware", "Sophos", "Kaspersky (studying)"]
+      "items": ["TCP/IP", "pfSense", "OpenVPN", "DNS with BIND9", "Cabling and hardware", "Sophos", "Kaspersky (studying)"]
     },
     {
       "name": "Servers and data",
-      "items": ["Webmin", "phpMyAdmin", "PostgreSQL"]
+      "items": ["Webmin", "phpMyAdmin", "PostgreSQL", "Odoo"]
     },
     {
       "name": "Development",
@@ -18,7 +18,7 @@
     }
   ],
   "marquee": [
-    ["Linux", "Active Directory", "OpenVPN", "Bash", "PostgreSQL", "Sophos"],
+    ["Linux", "Active Directory", "pfSense", "OpenVPN", "BIND9", "Bash", "PostgreSQL", "Sophos"],
     ["Webmin", "Docker", "C", "TCP/IP", "WordPress", "Git"]
   ]
 }

@@ -9,7 +9,7 @@
           "title": "Junior Systems & Network Administrator (Part-time)",
           "start": "Oct 2026",
           "description": [
-            "Working with Active Directory and OpenVPN."
+            "Offered the position after my summer internship. I work with Active Directory and OpenVPN alongside my master's."
           ]
         },
         {
@@ -17,7 +17,12 @@
           "start": "Jun 2026",
           "end": "Sep 2026",
           "description": [
-            "Worked on network infrastructure projects and studied for Kaspersky certifications."
+            "Set up pfSense and an OpenVPN server.",
+            "Configured DNS with BIND9 on Ubuntu.",
+            "Mapped fiber wiring and reviewed a network audit on site.",
+            "Built an Odoo development environment for other interns.",
+            "Provided day-to-day help desk support, and IT support at a major event.",
+            "Studied for Kaspersky certifications."
           ]
         }
       ]

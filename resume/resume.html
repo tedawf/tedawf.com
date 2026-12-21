@@ -2,11 +2,13 @@
 <!--
   Source of public/resume.pdf.
   Edit this file, then run `npm run resume` to regenerate the PDF.
+  One column, real text and plain section names on purpose: applicant
+  tracking systems read it top to bottom. Keep it to one page.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Rezouali_Raouf_CV</title>
+    <title>Raouf Rezouali - Junior Systems &amp; Network Administrator</title>
     <style>
       @page {
         size: A4;
@@ -19,11 +21,17 @@
         padding: 0;
       }
 
+      :root {
+        --ink: #0e1015;
+        --muted: #4d525e;
+        --accent: #0071bd; /* the site's blue, dark enough to print as text */
+      }
+
       body {
         font-family: Arial, Helvetica, sans-serif;
-        font-size: 10pt;
-        line-height: 1.38;
-        color: #000;
+        font-size: 9.7pt;
+        line-height: 1.34;
+        color: var(--ink);
         background: #fff;
         padding: 10mm 15mm 8mm;
       }
@@ -34,49 +42,50 @@
       }
 
       header {
-        text-align: center;
-        margin-bottom: 8pt;
+        border-bottom: 1.6pt solid var(--accent);
+        padding-bottom: 6pt;
       }
 
-      header h1 {
-        font-size: 27pt;
-        font-weight: 700;
+      h1 {
+        font-size: 25pt;
         line-height: 1.1;
-        letter-spacing: 0.2pt;
+        letter-spacing: -0.3pt;
       }
 
-      header p {
-        font-size: 10.5pt;
-        margin-top: 3pt;
+      .role {
+        font-size: 12.5pt;
+        font-weight: 700;
+        color: var(--accent);
+        margin-top: 2pt;
       }
 
-      header a {
-        text-decoration: underline;
+      .contact {
+        margin-top: 4pt;
+        font-size: 9.5pt;
+        color: var(--muted);
       }
 
-      header .icon {
-        display: inline-block;
-        width: 11pt;
-        height: 11pt;
-        vertical-align: -1.5pt;
-        margin-right: 2pt;
+      .contact a {
+        color: var(--ink);
       }
 
       section {
-        margin-top: 8pt;
+        margin-top: 8.5pt;
       }
 
       h2 {
-        font-size: 12.5pt;
-        font-weight: 700;
+        font-size: 10.5pt;
+        letter-spacing: 0.7pt;
         text-transform: uppercase;
-        border-bottom: 0.8pt solid #000;
-        padding-bottom: 1pt;
+        color: var(--accent);
+        border-bottom: 0.6pt solid #c9ced8;
+        padding-bottom: 1.5pt;
         margin-bottom: 4pt;
       }
 
       .entry {
-        margin-bottom: 6pt;
+        margin-bottom: 5pt;
+        break-inside: avoid;
       }
 
       .entry:last-child {
@@ -90,248 +99,266 @@
         gap: 12pt;
       }
 
-      .row .right {
-        text-align: right;
-        white-space: nowrap;
-        font-weight: 700;
-      }
-
-      .row .right.plain {
-        font-weight: 400;
-      }
-
-      .sub {
+      h3 {
         font-size: 10.5pt;
       }
 
+      .org {
+        font-weight: 400;
+      }
+
+      .date {
+        white-space: nowrap;
+        font-size: 9.5pt;
+        color: var(--muted);
+      }
+
       ul {
-        margin: 2pt 0 0 14pt;
+        margin: 1.5pt 0 0 12pt;
       }
 
       li {
-        margin-bottom: 1.5pt;
+        margin-bottom: 0.8pt;
         padding-left: 2pt;
       }
 
-      .skills p {
-        margin-bottom: 3pt;
+      li::marker {
+        color: var(--accent);
       }
 
-      .group {
+      .skills {
+        display: grid;
+        grid-template-columns: 31mm 1fr;
+        gap: 1.8pt 8pt;
+      }
+
+      .skills dt {
         font-weight: 700;
-        margin-bottom: 2pt;
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>Rezouali Raouf</h1>
-      <p>
+      <h1>Raouf Rezouali</h1>
+      <p class="role">Junior Systems &amp; Network Administrator</p>
+      <p class="contact">
+        Bouira, Algeria &nbsp;|&nbsp; +213 556 953 564 &nbsp;|&nbsp;
         <a href="mailto:raoufrezouali7@gmail.com">raoufrezouali7@gmail.com</a>
-        | +213556953564 | Bouira, Algeria
-      </p>
-      <p>
-        <a href="https://linkedin.com/in/raoufrezouali/"
-          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
-            /></svg
-          >linkedin.com/in/raoufrezouali/</a
+        <br />
+        <a href="https://raoufrezouali.com">raoufrezouali.com</a> &nbsp;|&nbsp;
+        <a href="https://linkedin.com/in/raoufrezouali"
+          >linkedin.com/in/raoufrezouali</a
         >
-        |
-        <a href="https://github.com/RezoualiRaouf"
-          ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"
-            /></svg
-          >github.com/RezoualiRaouf</a
-        >
+        &nbsp;|&nbsp;
+        <a href="https://github.com/RezoualiRaouf">github.com/RezoualiRaouf</a>
       </p>
     </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>
+        Junior systems and network administrator, working part-time at Hope
+        Technology while completing an M.Sc. in Information Systems and Software
+        Engineering. Hands-on with pfSense, OpenVPN, BIND9, Active Directory and
+        Ubuntu, from setting up servers and network services to cabling and help
+        desk support.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <dl class="skills">
+        <dt>Networking</dt>
+        <dd>
+          TCP/IP, DNS (BIND9), pfSense, OpenVPN, network cabling, fiber wiring
+          mapping
+        </dd>
+        <dt>Systems</dt>
+        <dd>
+          Linux (Ubuntu, Arch), Active Directory, Bash scripting, Docker
+          (familiar)
+        </dd>
+        <dt>Servers &amp; tools</dt>
+        <dd>
+          Webmin, Sophos, PostgreSQL, phpMyAdmin, Odoo (development
+          environment), FileZilla, Git
+        </dd>
+        <dt>Support</dt>
+        <dd>
+          Help desk, on-site event support, server and hardware troubleshooting
+        </dd>
+        <dt>Programming</dt>
+        <dd>
+          C (POSIX threads, network programming), PHP, JavaScript, HTML/CSS,
+          REST APIs
+        </dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Junior Systems &amp; Network Administrator (Part-time)
+            <span class="org">| Hope Technology</span>
+          </h3>
+          <span class="date">Oct 2026 – Present</span>
+        </div>
+        <ul>
+          <li>
+            Offered the position after my summer internship; working with Active
+            Directory and OpenVPN alongside my M.Sc.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Infrastructure &amp; Networks Intern
+            <span class="org">| Hope Technology</span>
+          </h3>
+          <span class="date">Jun 2026 – Sep 2026</span>
+        </div>
+        <ul>
+          <li>Set up pfSense and an OpenVPN server.</li>
+          <li>Configured DNS with BIND9 on Ubuntu.</li>
+          <li>Mapped fiber wiring and reviewed a network audit on site.</li>
+          <li>Built an Odoo development environment for other interns.</li>
+          <li>
+            Provided day-to-day help desk support, and IT support at a major
+            event.
+          </li>
+          <li>Studied for Kaspersky certifications.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Networks &amp; Virtualization Intern (Re-appointed)
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Jan 2026 – May 2026</span>
+        </div>
+        <ul>
+          <li>
+            Migrated faculty computing systems to Ubuntu, configuring and
+            deploying secure Linux environments.
+          </li>
+          <li>
+            Worked with senior engineers on servers and databases, using Sophos,
+            Webmin, phpMyAdmin and PostgreSQL.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Software Intern
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Jan 2025 – May 2025</span>
+        </div>
+        <ul>
+          <li>
+            Maintained server infrastructure, including network cabling and
+            hardware configuration, and helped troubleshoot servers and
+            hardware.
+          </li>
+          <li>
+            Developed and deployed two WordPress applications for faculty
+            libraries, with a custom PHP plugin to streamline staff
+            authentication.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Multithreaded HTTP/1.1 Server in C
+            <span class="org"
+              >|
+              <a href="https://github.com/RezoualiRaouf/http-server-in-c"
+                >github.com/RezoualiRaouf/http-server-in-c</a
+              ></span
+            >
+          </h3>
+          <span class="date">Nov 2025</span>
+        </div>
+        <ul>
+          <li>
+            Handles concurrent connections with POSIX threads, with keep-alive
+            and a 5-second request timeout.
+          </li>
+          <li>
+            Writes access logs in Apache Common Log Format and blocks path
+            traversal attempts; tested in Postman.
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row">
+          <h3>
+            Al-Moanes, Quran Recitation Web App
+            <span class="org"
+              >|
+              <a href="https://al-moanes.netlify.app"
+                >al-moanes.netlify.app</a
+              ></span
+            >
+          </h3>
+          <span class="date">Jan 2026</span>
+        </div>
+        <ul>
+          <li>
+            Responsive Arabic and English web app that loads verses and audio
+            from external REST APIs.
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <section>
       <h2>Education</h2>
 
       <div class="entry">
         <div class="row">
-          <div>
-            <strong>University of Bouira |</strong> M.Sc. in Information
-            Systems and Software Engineering
-          </div>
-          <div class="right">Bouira, Algeria</div>
-        </div>
-        <div class="row">
-          <div>Sep 2025 – Present</div>
-          <div class="right plain">Expected Graduation: 2027</div>
+          <h3>
+            M.Sc. in Information Systems and Software Engineering
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Sep 2025 – 2027 (expected)</span>
         </div>
         <ul>
           <li>
-            <strong>Current coursework:</strong> Operating Systems, Distributed
-            Architectures, Advanced Algorithms.
+            Coursework: Operating Systems, Distributed Architectures, Advanced
+            Algorithms.
           </li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="row">
-          <div>
-            <strong>University of Bouira |</strong> Bachelor of Science in
-            Computer Science
-          </div>
-          <div class="right">Bouira, Algeria</div>
-        </div>
-        <div class="row">
-          <div></div>
-          <div class="right">June 2025</div>
+          <h3>
+            B.Sc. in Computer Science
+            <span class="org">| University of Bouira</span>
+          </h3>
+          <span class="date">Sep 2021 – Jun 2025</span>
         </div>
         <ul>
           <li>
-            Developed a University Management System (Admin Web &amp; NoSQL
-            Database) with grade of 18.75/20 (Top 10% of Class)
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Professional Experience</h2>
-
-      <div class="entry">
-        <div class="row">
-          <div>
-            <strong>Hope Technology,</strong> Junior Systems &amp; Network
-            Administrator (Part-time)
-          </div>
-          <div class="right">Oct 2026 – Present</div>
-        </div>
-        <ul>
-          <li>Working with Active Directory and OpenVPN.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="row">
-          <div>
-            <strong>Hope Technology,</strong> Infrastructure &amp; Networks
-            Intern
-          </div>
-          <div class="right">Jun 2026 – Sep 2026</div>
-        </div>
-        <ul>
-          <li>
-            Worked on network infrastructure projects and studied for
-            Kaspersky certifications.
-          </li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="row">
-          <div>
-            <strong>University of Bouira,</strong> Networks &amp;
-            Virtualization Intern (Re-appointed)
-          </div>
-          <div class="right">Jan 2026 – May 2026</div>
-        </div>
-        <ul>
-          <li>
-            Executed the migration of faculty computing systems by configuring
-            and deploying secure Linux-based environments (Ubuntu).
-          </li>
-          <li>
-            Collaborated with senior engineers using system administration
-            tools such as Sophos, Webmin, phpMyAdmin, and PostgreSQL for server
-            and database management.
-          </li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="row">
-          <div>
-            <strong>University of Bouira,</strong> Software Intern
-          </div>
-          <div class="right">Jan 2025 – May 2025</div>
-        </div>
-        <ul>
-          <li>
-            Developed and deployed two WordPress-based applications for faculty
-            libraries, including a custom PHP plugin to streamline staff
-            authentication.
-          </li>
-          <li>
-            Supported troubleshooting of servers and hardware components to
-            verify system functionality and readiness.
-          </li>
-          <li>
-            Maintained enterprise-level server infrastructure, including network
-            cabling and hardware configuration.
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="skills">
-      <h2>Skills</h2>
-      <p>
-        <strong>Programming Languages:</strong> C (Network Programming, System
-        Programming), JavaScript (ES6+), Bash Scripting.
-      </p>
-      <p>
-        <strong>Web Development:</strong> HTML5/CSS3/SCSS, Tailwind CSS,
-        WordPress, RESTful API Integration.
-      </p>
-      <p>
-        <strong>Systems &amp; Networking:</strong> Linux Administration (Arch,
-        Ubuntu), Active Directory, OpenVPN, HTTP Server Implementation, Network
-        Protocols (TCP/IP), POSIX Threads, Server Configuration &amp;
-        Troubleshooting.
-      </p>
-      <p>
-        <strong>Tools &amp; DevOps:</strong> Git/GitHub (version control),
-        Postman, Webmin, FileZilla (FTP), Docker (familiar).
-      </p>
-    </section>
-
-    <section>
-      <h2>Projects</h2>
-      <p class="group">Web Development &amp; Network Programming</p>
-
-      <div class="entry">
-        <div class="row">
-          <div class="sub">Multithreaded HTTP/1.1 Server (C, POSIX)</div>
-          <div class="right">Nov 2025</div>
-        </div>
-        <ul>
-          <li>
-            A lightweight HTTP server written in pure C with POSIX threads for
-            concurrent connection handling.
-          </li>
-          <li>
-            Features Apache Common Log Format logging, path traversal
-            protection, and keep-alive connections.
-          </li>
-          <li>
-            Implements request timeout handling (5 seconds) and graceful error
-            responses with proper HTTP status codes, tested in Postman.
-          </li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="row">
-          <div class="sub">Al-Moanes – Quran Recitation Web App</div>
-          <div class="right">Jan 2026</div>
-        </div>
-        <ul>
-          <li>
-            Developed a responsive user interface using HTML5, SCSS, and
-            Tailwind CSS, ensuring a seamless and accessible experience across
-            mobile and desktop devices.
-          </li>
-          <li>
-            Integrated external RESTful APIs to dynamically load Quranic verses
-            and audio recitations.
+            Final project graded 18.75/20 (top 10% of class): a University
+            Management System with a web admin dashboard and a NoSQL database.
           </li>
         </ul>
       </div>
