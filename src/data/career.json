@@ -9,7 +9,8 @@
           "title": "Junior Systems & Network Administrator (Part-time)",
           "start": "Oct 2026",
           "description": [
-            "Work with Active Directory and OpenVPN alongside my master's.",
+            "Manage employee accounts in Active Directory: add new staff, reset passwords and remove departing staff.",
+            "Set up a pfSense firewall and OpenVPN server in production at a factory, for up to 15 employees.",
             "Offered the position after my summer internship at the company."
           ]
         },
@@ -18,11 +19,12 @@
           "start": "Jun 2026",
           "end": "Sep 2026",
           "description": [
-            "Set up a pfSense firewall and an OpenVPN server.",
-            "Configured DNS with BIND9 on Ubuntu.",
+            "Replaced a physical Fortinet firewall with pfSense in production, moved DHCP to it and added OpenVPN.",
+            "Moved DNS and the company website from Windows Server to an Ubuntu VM with Webmin, bringing the site online.",
+            "Configured BIND9 to point the company's hostname to its ISP-assigned IP address.",
             "Mapped fiber wiring and reviewed a network audit on site.",
             "Built an Odoo development environment for other interns.",
-            "Provided day-to-day help desk support, and IT support at a major event.",
+            "Provided day-to-day help desk support to 17 employees, and IT support at a major event.",
             "Studied for Kaspersky certifications."
           ]
         }
@@ -39,7 +41,8 @@
           "end": "May 2026",
           "description": [
             "Executed the migration of faculty computing systems by configuring and deploying secure Linux-based environments (Ubuntu).",
-            "Collaborated with senior engineers using system administration tools such as Sophos, Webmin, phpMyAdmin, and PostgreSQL for server and database management."
+            "Collaborated with senior engineers using system administration tools such as Sophos, Webmin, phpMyAdmin, and PostgreSQL for server and database management.",
+            "Attended on-site Proxmox virtualization training with the university's IT staff."
           ]
         },
         {

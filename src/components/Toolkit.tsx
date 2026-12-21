@@ -7,7 +7,7 @@ const DOTS = ["bg-brand", "bg-highlight", "bg-foreground/30", "bg-[#0b2545]"];
 
 /** "Docker (familiar)" -> ["Docker", "familiar"]; other brackets stay in the label. */
 function splitNote(item: string): [string, string | null] {
-  const match = item.match(/^(.*?)\s*\((familiar|studying)\)$/i);
+  const match = item.match(/^(.*?)\s*\((familiar|studying|training)\)$/i);
   return match ? [match[1], match[2].toLowerCase()] : [item, null];
 }
 
