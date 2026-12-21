@@ -22,7 +22,7 @@ export default function ProjectPage() {
         accent={["projects."]}
         className="display text-[clamp(3rem,8vw,6rem)]"
       />
-      <ProjectList projects={projects} />
+      <ProjectList projects={projects} headingLevel="h2" />
     </article>
   );
 }
