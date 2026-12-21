@@ -31,7 +31,15 @@ export function useThreeScene(
     const el = ref.current;
     if (!el) return;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    // Throws when the browser can't give out a WebGL context (switched off,
+    // blocked graphics driver, too many open contexts). Uncaught, that would
+    // replace the whole page with an error screen, so leave the box empty.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    } catch {
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.style.display = "block";

@@ -34,6 +34,16 @@ export default function NavBar({ links }: { links: NavLink[] }) {
     setOpen(false);
   }
 
+  // Escape closes the phone menu.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const isCurrent = (href: string) => !href.includes("#") && pathname === href;
 
   return (
@@ -92,7 +102,7 @@ export default function NavBar({ links }: { links: NavLink[] }) {
             <SoundToggle />
             <Link
               href="/#contact"
-              className="hidden items-center gap-1 rounded-full bg-highlight px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-highlight sm:inline-flex"
+              className="hidden items-center gap-1 rounded-full bg-highlight-strong px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-highlight-strong sm:inline-flex"
             >
               Let&apos;s talk
               <ArrowUpRight aria-hidden="true" className="size-4" />

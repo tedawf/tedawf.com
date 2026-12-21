@@ -1,7 +1,7 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Providers from "@/components/Providers";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -25,24 +25,20 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_NAME,
+    default: SITE_TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "./" },
+  // No title or description here: Next fills them in from each page's own,
+  // so a shared /projects link no longer shows up as the home page.
   openGraph: {
     type: "website",
-    url: SITE_URL,
+    url: "./",
     siteName: SITE_NAME,
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-  },
+  twitter: { card: "summary_large_image" },
   // All drawn by scripts/build-icons.mjs (npm run icons).
   icons: {
     icon: [
@@ -70,18 +66,23 @@ export default function RootLayout({
     // changes, so new pages start at the top instead of gliding up.
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-TJV80YGZV0"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-TJV80YGZV0');
-          `}
-        </Script>
+        {/* Not in development, so local visits don't count as traffic. */}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Script
+              src="https://www.googletagmanager.com/gtag/js?id=G-TJV80YGZV0"
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-TJV80YGZV0');
+              `}
+            </Script>
+          </>
+        )}
       </head>
       <body
         className={cn(
@@ -91,10 +92,17 @@ export default function RootLayout({
         )}
       >
         <Providers>
+          {/* First Tab stop: lets keyboard users jump past the menu. */}
+          <a
+            href="#main"
+            className="fixed left-4 top-4 z-50 -translate-y-24 rounded-full bg-white px-4 py-2 text-sm font-semibold text-foreground shadow-lg transition-transform focus:translate-y-0"
+          >
+            Skip to content
+          </a>
           <ScrollProgress />
           <Header />
           <div className="mx-auto flex max-w-5xl flex-col px-6 sm:px-10">
-            <main className="grow pt-20">{children}</main>
+            <main id="main" tabIndex={-1} className="grow pt-20 outline-none">{children}</main>
           </div>
           <Footer />
         </Providers>

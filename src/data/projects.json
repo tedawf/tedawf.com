@@ -2,7 +2,7 @@
   "projects": [
     {
       "name": "Multithreaded HTTP/1.1 Server",
-      "description": "A lightweight HTTP server written in pure C with POSIX threads for concurrent connection handling. Features Apache Common Log Format logging, path traversal protection, keep-alive connections.",
+      "description": "A lightweight HTTP server written in pure C with POSIX threads for concurrent connection handling. Features Apache Common Log Format logging, path traversal protection, and keep-alive connections.",
       "image": "/video/http-server-terminal.jpg",
       "video": { "webm": "/video/http-server-terminal.webm", "mp4": "/video/http-server-terminal.mp4" },
       "tags": [
