@@ -21,17 +21,11 @@
         padding: 0;
       }
 
-      :root {
-        --ink: #0e1015;
-        --muted: #4d525e;
-        --accent: #0071bd; /* the site's blue, dark enough to print as text */
-      }
-
       body {
         font-family: Arial, Helvetica, sans-serif;
         font-size: 9.7pt;
         line-height: 1.34;
-        color: var(--ink);
+        color: #000;
         background: #fff;
         padding: 10mm 15mm 8mm;
       }
@@ -42,7 +36,7 @@
       }
 
       header {
-        border-bottom: 1.6pt solid var(--accent);
+        border-bottom: 1.6pt solid #000;
         padding-bottom: 6pt;
       }
 
@@ -55,18 +49,12 @@
       .role {
         font-size: 12.5pt;
         font-weight: 700;
-        color: var(--accent);
         margin-top: 2pt;
       }
 
       .contact {
         margin-top: 4pt;
         font-size: 9.5pt;
-        color: var(--muted);
-      }
-
-      .contact a {
-        color: var(--ink);
       }
 
       section {
@@ -77,8 +65,7 @@
         font-size: 10.5pt;
         letter-spacing: 0.7pt;
         text-transform: uppercase;
-        color: var(--accent);
-        border-bottom: 0.6pt solid #c9ced8;
+        border-bottom: 0.6pt solid #000;
         padding-bottom: 1.5pt;
         margin-bottom: 4pt;
       }
@@ -110,7 +97,6 @@
       .date {
         white-space: nowrap;
         font-size: 9.5pt;
-        color: var(--muted);
       }
 
       ul {
@@ -120,10 +106,6 @@
       li {
         margin-bottom: 0.8pt;
         padding-left: 2pt;
-      }
-
-      li::marker {
-        color: var(--accent);
       }
 
       .skills {
@@ -158,36 +140,35 @@
       <h2>Profile</h2>
       <p>
         Junior systems and network administrator, working part-time at Hope
-        Technology while completing an M.Sc. in Information Systems and Software
-        Engineering. Hands-on with pfSense, OpenVPN, BIND9, Active Directory and
-        Ubuntu, from setting up servers and network services to cabling and help
-        desk support.
+        Technology while completing an M.Sc. Hands-on with Linux (Ubuntu),
+        Active Directory, pfSense firewall, OpenVPN and DNS (BIND9), plus
+        network cabling, hardware and help desk support.
       </p>
     </section>
 
     <section>
       <h2>Technical Skills</h2>
       <dl class="skills">
-        <dt>Networking</dt>
+        <dt>Networking:</dt>
         <dd>
-          TCP/IP, DNS (BIND9), pfSense, OpenVPN, network cabling, fiber wiring
-          mapping
+          TCP/IP, DNS (BIND9), firewall (pfSense), VPN (OpenVPN), network
+          cabling, fiber mapping
         </dd>
-        <dt>Systems</dt>
+        <dt>Systems:</dt>
         <dd>
           Linux (Ubuntu, Arch), Active Directory, Bash scripting, Docker
           (familiar)
         </dd>
-        <dt>Servers &amp; tools</dt>
+        <dt>Servers &amp; tools:</dt>
         <dd>
           Webmin, Sophos, PostgreSQL, phpMyAdmin, Odoo (development
           environment), FileZilla, Git
         </dd>
-        <dt>Support</dt>
+        <dt>Support:</dt>
         <dd>
-          Help desk, on-site event support, server and hardware troubleshooting
+          IT support, help desk, server and hardware troubleshooting
         </dd>
-        <dt>Programming</dt>
+        <dt>Programming:</dt>
         <dd>
           C (POSIX threads, network programming), PHP, JavaScript, HTML/CSS,
           REST APIs
@@ -207,10 +188,8 @@
           <span class="date">Oct 2026 – Present</span>
         </div>
         <ul>
-          <li>
-            Offered the position after my summer internship; working with Active
-            Directory and OpenVPN alongside my M.Sc.
-          </li>
+          <li>Work with Active Directory and OpenVPN alongside M.Sc. studies.</li>
+          <li>Offered the position after a summer internship at the company.</li>
         </ul>
       </div>
 
@@ -223,7 +202,7 @@
           <span class="date">Jun 2026 – Sep 2026</span>
         </div>
         <ul>
-          <li>Set up pfSense and an OpenVPN server.</li>
+          <li>Set up a pfSense firewall and an OpenVPN server.</li>
           <li>Configured DNS with BIND9 on Ubuntu.</li>
           <li>Mapped fiber wiring and reviewed a network audit on site.</li>
           <li>Built an Odoo development environment for other interns.</li>
@@ -231,14 +210,13 @@
             Provided day-to-day help desk support, and IT support at a major
             event.
           </li>
-          <li>Studied for Kaspersky certifications.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="row">
           <h3>
-            Networks &amp; Virtualization Intern (Re-appointed)
+            Networks &amp; Virtualization Intern
             <span class="org">| University of Bouira</span>
           </h3>
           <span class="date">Jan 2026 – May 2026</span>
@@ -252,6 +230,7 @@
             Worked with senior engineers on servers and databases, using Sophos,
             Webmin, phpMyAdmin and PostgreSQL.
           </li>
+          <li>Re-appointed after a first internship in 2025.</li>
         </ul>
       </div>
 
@@ -357,8 +336,8 @@
         </div>
         <ul>
           <li>
-            Final project graded 18.75/20 (top 10% of class): a University
-            Management System with a web admin dashboard and a NoSQL database.
+            Final project: University Management System with a web admin
+            dashboard and a NoSQL database, graded 18.75/20 (top 10% of class).
           </li>
         </ul>
       </div>
