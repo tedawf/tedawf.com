@@ -19,7 +19,7 @@
           "start": "Jun 2026",
           "end": "Sep 2026",
           "description": [
-            "Replaced a physical Fortinet firewall with pfSense in production, moved DHCP to it and added OpenVPN.",
+            "Moved the firewall and DHCP from a small Fortinet device to a pfSense server, and added OpenVPN.",
             "Brought the company website online, hosting it on an Ubuntu VM with Webmin.",
             "Configured DNS in BIND9 to point the website's hostname to the company's ISP-assigned IP address.",
             "Mapped fiber wiring and reviewed a network audit on site.",
