@@ -2,7 +2,7 @@
   "groups": [
     {
       "name": "Systems",
-      "items": ["Linux (Arch, Ubuntu)", "Active Directory", "Proxmox (training)", "Bash scripting", "Help desk", "Docker (familiar)"]
+      "items": ["Linux (Arch, Ubuntu)", "Active Directory", "Proxmox (training)", "Bash", "Help desk", "Docker (familiar)"]
     },
     {
       "name": "Networks and security",
