@@ -2,7 +2,7 @@
   "groups": [
     {
       "name": "Systems",
-      "items": ["Windows Server", "Linux (Arch, Ubuntu)", "Active Directory", "Group Policy", "Virtual machines", "Proxmox (training)", "Backups", "Help desk", "Docker (familiar)"]
+      "items": ["Windows Server", "Active Directory", "Group Policy", "Linux (Arch, Ubuntu)", "Virtual machines", "Proxmox (training)", "Backups", "Help desk", "Docker (familiar)"]
     },
     {
       "name": "Networks and security",
