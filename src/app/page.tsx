@@ -6,7 +6,7 @@ import PostsSkeleton from "@/components/PostsSkeleton";
 import ProjectList from "@/components/ProjectList";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
-import PageCable from "@/components/PageCable";
+import PageCable, { type CableMove } from "@/components/PageCable";
 import { CurvedUnderline, Underline } from "@/components/Scribbles";
 import SkillsMarquee from "@/components/SkillsMarquee";
 import SwipeCards from "@/components/SwipeCards";
@@ -48,18 +48,23 @@ const ON_ACCENT = "text-white";
 function Section({
   id,
   title,
+  cable,
   children,
 }: {
   id: string;
   title: string;
+  /** How the RJ45 cable passes this title on its way down. */
+  cable: CableMove;
   children: React.ReactNode;
 }) {
   return (
     <section id={id} className="scroll-mt-24 py-16 sm:py-24">
-      <div className="mb-10 border-b pb-5 sm:mb-12">
+      <div data-cable-title={cable} className="mb-10 border-b pb-5 sm:mb-12">
         <RevealText as="h2" text={title} className="display text-5xl sm:text-6xl" />
       </div>
-      {children}
+      {/* On top of the cable, so it can go behind the photos and previews.
+          Where it runs through dots instead, the cable is on top. */}
+      <div className={cable === "wrap" || cable === "hook" ? "relative" : "relative z-10"}>{children}</div>
     </section>
   );
 }
@@ -73,7 +78,7 @@ async function RecentPosts() {
   if (posts.length === 0) return null;
 
   return (
-    <Section id="writing" title="Writing">
+    <Section id="writing" title="Writing" cable="wrap">
       <Posts posts={posts} />
     </Section>
   );
@@ -97,8 +102,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }}
       />
 
-      {/* One RJ45 cable from the headline down to the contact block. Its plug
-          end follows the scroll. */}
+      {/* One RJ45 cable from the headline, past every section title, to the
+          contact block. Its plug end follows the scroll. */}
       <PageCable />
 
       {/* Hero: same layout as the lab previews. Headline on the left, the Orbit
@@ -231,7 +236,7 @@ export default function Home() {
         <SkillsMarquee rows={marquee.slice(0, 1)} />
       </section>
 
-      <Section id="about" title="About">
+      <Section id="about" title="About" cable="loop">
         <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
           <div>
             <RevealText
@@ -262,23 +267,23 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="experience" title="Experience">
+      <Section id="experience" title="Experience" cable="wrap">
         <Reveal>
           <ExperienceList items={career} />
         </Reveal>
         <Reveal className="mt-16">
-          <h3 className="eyebrow border-b pb-4">Education</h3>
+          <h3 data-cable="around" className="eyebrow border-b pb-4">Education</h3>
           <ExperienceList items={education} />
         </Reveal>
       </Section>
 
-      <Section id="skills" title="Toolkit">
+      <Section id="skills" title="Toolkit" cable="hook">
         <Reveal>
           <Toolkit groups={groups} />
         </Reveal>
       </Section>
 
-      <Section id="work" title="Selected work">
+      <Section id="work" title="Selected work" cable="under">
         <Reveal>
           <ProjectList projects={projects.slice(0, LIMIT)} />
         </Reveal>

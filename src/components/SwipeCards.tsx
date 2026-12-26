@@ -74,7 +74,7 @@ export default function SwipeCards({ className }: { className?: string }) {
 
   return (
     <div className={cn("flex flex-col items-center gap-5", className)}>
-      <div className="relative h-[233px] w-[175px]">
+      <div data-cable="behind" className="relative h-[233px] w-[175px]">
         {pile.map((photo, i) => {
           const depth = pile.length - 1 - i;
           const front = depth === 0;

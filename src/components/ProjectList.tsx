@@ -83,6 +83,7 @@ function ProjectRow({ project, Heading }: { project: Project; Heading: "h2" | "h
       {(project.image || project.video) && (
         <div
           ref={slot}
+          data-cable="behind"
           className="overflow-hidden rounded-2xl border bg-card shadow-sm transition duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-2xl motion-reduce:transform-none"
         >
           <ProjectMedia project={project} playing={fine ? active : inView} />

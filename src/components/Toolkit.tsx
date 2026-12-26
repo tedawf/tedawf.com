@@ -20,11 +20,15 @@ export default function Toolkit({ groups }: { groups: Group[] }) {
           key={group.name}
           className="grid gap-x-10 gap-y-3 border-t py-6 first:border-t-0 sm:grid-cols-[15rem_1fr] sm:items-baseline"
         >
-          <dt className="flex items-center gap-3 text-lg font-semibold tracking-tight">
-            <span aria-hidden="true" className={cn("size-2.5 shrink-0 rounded-full", DOTS[i % DOTS.length])} />
+          <dt className="flex items-center gap-4 text-lg font-semibold tracking-tight">
+            <span
+              aria-hidden="true"
+              data-cable="stop"
+              className={cn("size-2.5 shrink-0 rounded-full", DOTS[i % DOTS.length])}
+            />
             {group.name}
           </dt>
-          <dd>
+          <dd data-cable="around">
             <ul className="flex flex-wrap gap-2">
               {group.items.map((item) => {
                 const [label, note] = splitNote(item);

@@ -21,7 +21,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
           key={org.name}
           className="grid gap-x-10 gap-y-5 border-t py-8 first:border-t-0 sm:grid-cols-[13rem_1fr]"
         >
-          <h3 className="text-lg font-semibold tracking-tight">
+          <h3 data-cable="around" className="text-lg font-semibold tracking-tight">
             {org.href ? (
               <Link
                 href={org.href}
@@ -51,6 +51,7 @@ export default function ExperienceList({ items }: { items: Experience[] }) {
                   {/* Timeline: a dot per role, joined by a thin line. */}
                   <span
                     aria-hidden="true"
+                    data-cable="stop"
                     className={cn(
                       "absolute left-0 top-2 size-[0.6875rem] rounded-full ring-4 ring-background",
                       isCurrent ? "bg-brand" : "bg-foreground/25",
