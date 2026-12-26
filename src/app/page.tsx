@@ -307,8 +307,7 @@ export default function Home() {
       >
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="relative px-7 py-16 sm:px-14 sm:py-20">
-          <p className="eyebrow text-white">Have a role or a project in mind?</p>
-          <h2 className="display mt-6 text-[clamp(3.25rem,9vw,7rem)]">
+          <h2 className="display text-[clamp(3.25rem,9vw,7rem)]">
             <RevealText as="span" text="Let's work" className="block" />{" "}
             <span className="relative inline-block font-serif font-normal italic tracking-normal">
               <RevealText as="span" text="together." delay={140} />
