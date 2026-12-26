@@ -94,6 +94,12 @@ const config: Config = {
           from: { opacity: "0", transform: "translateY(12px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "badge-in": {
+          "0%": { transform: "translateY(-3rem) rotate(-2.5deg)" },
+          "45%": { transform: "translateY(0) rotate(1.4deg)" },
+          "72%": { transform: "translateY(0) rotate(-0.6deg)" },
+          "100%": { transform: "translateY(0) rotate(0deg)" },
+        },
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
@@ -112,6 +118,7 @@ const config: Config = {
         "accordion-up": "accordion-up 0.2s ease-out",
         rise: "rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both",
         "fade-up": "fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        "badge-in": "badge-in 1.4s cubic-bezier(0.35, 0.6, 0.35, 1) both",
         marquee: "marquee var(--marquee-duration, 40s) linear infinite",
         draw: "draw 1.1s cubic-bezier(0.6, 0, 0.3, 1) both",
         "spin-slow": "spin 14s linear infinite",

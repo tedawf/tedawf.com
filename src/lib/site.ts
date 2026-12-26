@@ -7,6 +7,10 @@ import socialsData from "@/data/socials.json";
 export const SITE_URL = "https://raoufrezouali.com";
 export const SITE_NAME = "Raouf Rezouali";
 
+// Shown on the QR card page and written into the contact file it offers.
+export const CONTACT_EMAIL = "contact@raoufrezouali.com";
+export const WHATSAPP_NUMBER = "213556953564";
+
 const { position, company } = homeContent.introduction.currentRole;
 
 // Home page title: the name plus the role, which is what people search for.
